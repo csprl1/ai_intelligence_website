@@ -6,7 +6,7 @@ import { TiLocationArrow } from "react-icons/ti";
 
 import Button from "./Button";
 
-const navItems = ["Nexus", "Vault", "Prologue", "About", "Contact"];
+const navItems = ["Home", "Solutions", "Architecture", "About", "Contact"];
 
 const NavBar = () => {
   // State for toggling audio and visual indicator
@@ -65,20 +65,49 @@ const NavBar = () => {
   return (
     <div
       ref={navContainerRef}
-      className="fixed inset-x-0 top-4 z-50 h-16 border-none transition-all duration-700 sm:inset-x-6"
+      className=" 
+fixed left-1/2 top-10 z-50 
+w-[95%] max-w-6xl 
+-translate-x-1/2 
+transition-all duration-500
+"
     >
       <header className="absolute top-1/2 w-full -translate-y-1/2">
-        <nav className="flex size-full items-center justify-between p-4">
+       <nav className="
+flex h-16 items-center justify-between 
+px-6 
+rounded-2xl 
+border border-white/10
+bg-white/5 
+backdrop-blur-xl
+shadow-[0_8px_30px_rgba(0,0,0,0.3)]
+">
           {/* Logo and Product button */}
           <div className="flex items-center gap-7">
-            <img src="/img/logo.png" alt="logo" className="w-10" />
+            <div className="flex items-center gap-3">
+  {/* <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-600/20 backdrop-blur-md border border-violet-500/30">
+    <img src="/img/logo.png" alt="logo" className="w-6" />
+  </div> */}
+  <span className="text-sm tracking-widest uppercase text-white/80">
+    Aevion
+  </span>
+</div>
 
-            <Button
+            {/* <Button
               id="product-button"
               title="Products"
               rightIcon={<TiLocationArrow />}
-              containerClass="bg-blue-50 md:flex hidden items-center justify-center gap-1"
-            />
+              containerClass="
+hidden md:flex items-center gap-2
+px-5 py-2
+rounded-full
+bg-violet-600
+text-white
+hover:bg-violet-500
+transition-all duration-300
+shadow-lg shadow-violet-600/30
+"
+            /> */}
           </div>
 
           {/* Navigation Links and Audio Button */}
@@ -88,7 +117,19 @@ const NavBar = () => {
                 <a
                   key={index}
                   href={`#${item.toLowerCase()}`}
-                  className="nav-hover-btn"
+                  className="
+relative px-4 py-2 
+text-sm uppercase tracking-wider
+text-white/70
+transition-colors duration-300
+hover:text-white
+after:absolute after:left-1/2 after:-bottom-1
+after:h-[2px] after:w-0
+after:-translate-x-1/2
+after:bg-violet-500
+after:transition-all after:duration-30
+hover:after:w-6
+"
                 >
                   {item}
                 </a>
@@ -97,7 +138,11 @@ const NavBar = () => {
 
             <button
               onClick={toggleAudioIndicator}
-              className="ml-10 flex items-center space-x-0.5"
+              className="
+ml-8 flex items-end gap-[3px]
+opacity-70 hover:opacity-100
+transition-opacity duration-300
+"
             >
               <audio
                 ref={audioElementRef}
